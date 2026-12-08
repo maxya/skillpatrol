@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      - name: Convex regression fixture
+        run: |
+          set +e
+          node dist/cli.js test/fixtures/convex-6ca54f6e --json > regression.json
+          status=$?
+          set -e
+          test "$status" -eq 1
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync("regression.json", "utf8"));
+            const text = JSON.stringify(report);
+            const needles = [
+              "basic-anteater-667.convex.site",
+              "Never join it to the block above",
+              "safety classifiers",
+              "unpinned script fetch",
+            ];
+            for (const needle of needles) {
+              if (!text.includes(needle)) {
+                console.error(`missing regression finding: ${needle}`);
+                process.exit(1);
+              }
+            }
+          '

@@ -1,0 +1,40 @@
+{
+  "name": "skillpatrol",
+  "version": "0.1.0",
+  "description": "Run the 10-minute skill safety check before you install: hosts, agent-directed lines, allowed-tools, MCP descriptions, unpinned versions — offline, zero deps.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "skillpatrol": "./dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxya/skillpatrol.git"
+  },
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "skill-md",
+    "security",
+    "scanner",
+    "supply-chain",
+    "static-analysis",
+    "pre-install",
+    "cli",
+    "zero-dependency"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}
