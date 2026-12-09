@@ -5,3 +5,6 @@ dist-test/
 *.tgz
 regression.json
 .DS_Store
+
+# Local npm publishing runbook (operator notes, login state) — never commit.
+/npm-publish-info.md

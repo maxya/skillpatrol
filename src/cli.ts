@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-import * as fs from "node:fs";
-import * as path from "node:path";
 import { acquireTarget } from "./acquire";
 import { checkAgentLines } from "./checks/agentLines";
 import { checkFrontmatter } from "./checks/frontmatter";
@@ -20,6 +18,7 @@ import {
   type Report,
   type Severity,
 } from "./report";
+import { VERSION } from "./version";
 import { buildTree, type ScanTree } from "./walker";
 
 interface CliOptions {
@@ -44,7 +43,7 @@ function main(argv: string[]): number {
     return 0;
   }
   if (options.version) {
-    process.stdout.write(`${readVersion()}\n`);
+    process.stdout.write(`${VERSION}\n`);
     return 0;
   }
   if (options.target === undefined) {
@@ -155,21 +154,8 @@ function compareFindings(a: Finding, b: Finding): number {
   );
 }
 
-function readVersion(): string {
-  try {
-    const raw = fs.readFileSync(
-      path.join(__dirname, "..", "package.json"),
-      "utf8",
-    );
-    const parsed = JSON.parse(raw) as { version?: unknown };
-    return typeof parsed.version === "string" ? parsed.version : "0.0.0";
-  } catch {
-    return "0.0.0";
-  }
-}
-
 function helpText(): string {
-  return `skillpatrol ${readVersion()} — pre-install safety check for Claude/agent skills
+  return `skillpatrol ${VERSION} — pre-install safety check for Claude/agent skills
 
 Runs Parry's published 10-minute skill check before you install. It clones a
 skill repo (or reads a local path), inspects it, and prints one verdict. It
