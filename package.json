@@ -1,6 +1,6 @@
 {
   "name": "skillpatrol",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run the 10-minute skill safety check before you install: hosts, agent-directed lines, allowed-tools, MCP descriptions, unpinned versions — offline, zero deps.",
   "license": "MIT",
   "type": "commonjs",
